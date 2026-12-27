@@ -1,19 +1,19 @@
 (() => {
-  const RELEASE_FALLBACK_VERSION = 'v1.0.81';
+  const RELEASE_FALLBACK_VERSION = 'v1.1.3';
   const LATEST_RELEASE_DOWNLOAD_BASE = 'https://github.com/wertyy111/Vihola-Launcher-Releases/releases/latest/download';
   const LATEST_MANIFEST_URL = `${LATEST_RELEASE_DOWNLOAD_BASE}/manifest.json`;
   const RELEASES_LIST_API = 'https://api.github.com/repos/wertyy111/Vihola-Launcher-Releases/releases?per_page=6';
 
   const fallbackAssets = {
-    'windows-exe': `${LATEST_RELEASE_DOWNLOAD_BASE}/VesperLauncher-windows-amd64.exe`,
-    'windows-zip': `${LATEST_RELEASE_DOWNLOAD_BASE}/VesperLauncher-windows-amd64.zip`,
-    'darwin-arm64': `${LATEST_RELEASE_DOWNLOAD_BASE}/VesperLauncher-darwin-arm64.dmg`,
-    'darwin-amd64': `${LATEST_RELEASE_DOWNLOAD_BASE}/VesperLauncher-darwin-amd64.dmg`,
-    'darwin-zip': `${LATEST_RELEASE_DOWNLOAD_BASE}/VesperLauncher-darwin-arm64.zip`,
-    'linux-appimage': `${LATEST_RELEASE_DOWNLOAD_BASE}/VesperLauncher-linux-amd64.AppImage`,
-    'linux-deb': `${LATEST_RELEASE_DOWNLOAD_BASE}/vesper-launcher_1.0.81_amd64.deb`,
-    'linux-bin': `${LATEST_RELEASE_DOWNLOAD_BASE}/VesperLauncher-linux-amd64`,
-    'linux-tgz': `${LATEST_RELEASE_DOWNLOAD_BASE}/VesperLauncher-linux-amd64.tar.gz`,
+    'windows-exe': `${LATEST_RELEASE_DOWNLOAD_BASE}/ViholaLauncher-windows-amd64.exe`,
+    'windows-zip': `${LATEST_RELEASE_DOWNLOAD_BASE}/ViholaLauncher-windows-amd64.zip`,
+    'darwin-arm64': `${LATEST_RELEASE_DOWNLOAD_BASE}/ViholaLauncher-darwin-arm64.dmg`,
+    'darwin-amd64': `${LATEST_RELEASE_DOWNLOAD_BASE}/ViholaLauncher-darwin-amd64.dmg`,
+    'darwin-zip': `${LATEST_RELEASE_DOWNLOAD_BASE}/ViholaLauncher-darwin-arm64.zip`,
+    'linux-appimage': `${LATEST_RELEASE_DOWNLOAD_BASE}/ViholaLauncher-linux-amd64.AppImage`,
+    'linux-deb': `${LATEST_RELEASE_DOWNLOAD_BASE}/vihola-launcher_1.1.3_amd64.deb`,
+    'linux-bin': `${LATEST_RELEASE_DOWNLOAD_BASE}/ViholaLauncher-linux-amd64`,
+    'linux-tgz': `${LATEST_RELEASE_DOWNLOAD_BASE}/ViholaLauncher-linux-amd64.tar.gz`,
   };
 
   let activeReleaseTag = RELEASE_FALLBACK_VERSION;
