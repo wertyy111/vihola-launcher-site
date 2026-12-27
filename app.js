@@ -1,8 +1,8 @@
 (() => {
   const RELEASE_FALLBACK_VERSION = 'v1.0.81';
-  const LATEST_RELEASE_DOWNLOAD_BASE = 'https://github.com/wertyy111/Vesper-Launcher-Releases/releases/latest/download';
+  const LATEST_RELEASE_DOWNLOAD_BASE = 'https://github.com/wertyy111/Vihola-Launcher-Releases/releases/latest/download';
   const LATEST_MANIFEST_URL = `${LATEST_RELEASE_DOWNLOAD_BASE}/manifest.json`;
-  const RELEASES_LIST_API = 'https://api.github.com/repos/wertyy111/Vesper-Launcher-Releases/releases?per_page=6';
+  const RELEASES_LIST_API = 'https://api.github.com/repos/wertyy111/Vihola-Launcher-Releases/releases?per_page=6';
 
   const fallbackAssets = {
     'windows-exe': `${LATEST_RELEASE_DOWNLOAD_BASE}/VesperLauncher-windows-amd64.exe`,
@@ -22,7 +22,7 @@
 
   const translations = {
     ru: {
-      pageTitle: 'Vesper Launcher — Минималистичный лаунчер для Minecraft',
+      pageTitle: 'Vihola Launcher — Минималистичный лаунчер для Minecraft',
       'a11y.skip': 'Перейти к содержимому',
       'nav.overview': 'Обзор',
       'nav.features': 'Возможности',
@@ -56,13 +56,13 @@
         'Автоустановка Vanilla, Fabric, Forge, NeoForge и OptiFine, включая встроенный патчер OptiFine 1.16.5 и подбор нужной версии Java.',
       'features.f3.title': 'Аккаунты, скины и друзья',
       'features.f3.desc':
-        'Облачный профиль Vesper на Cloudflare Workers с синхронизацией скинов, системой друзей, подключением к миру и входом через Microsoft OAuth.',
+        'Облачный профиль Vihola на Cloudflare Workers с синхронизацией скинов, системой друзей, подключением к миру и входом через Microsoft OAuth.',
       'features.f4.title': 'Моды и сборки',
       'features.f4.desc':
         'Встроенный каталог Modrinth и CurseForge для модов, ресурс-паков и шейдеров. Автоматический подбор зависимостей и импорт готовых сборок.',
       'news.heading': 'Новости и обновления',
       'news.subtitle':
-        'Актуальный журнал релизов и изменений — обновляется автоматически из официального канала Vesper.',
+        'Актуальный журнал релизов и изменений — обновляется автоматически из официального канала Vihola.',
       'news.syncing': 'Синхронизация релизов…',
       'news.synced': 'Актуально',
       'specs.s1.kicker': 'Архитектура',
@@ -76,7 +76,7 @@
       'specs.s3.kicker': 'Сеть и скины',
       'specs.s3.title': 'Совместная игра',
       'specs.s3.desc':
-        'Список друзей, быстрое подключение к миру и собственная система скинов Vesper без сторонних костылей.',
+        'Список друзей, быстрое подключение к миру и собственная система скинов Vihola без сторонних костылей.',
       'download.title': 'Готовы к запуску?',
       'download.desc':
         'Выберите свою платформу и удобный формат. Автоматические обновления и встроенная проверка Java уже внутри.',
@@ -88,7 +88,7 @@
       'footer.mistOff': 'выкл',
     },
     en: {
-      pageTitle: 'Vesper Launcher — Minimalist Minecraft Launcher',
+      pageTitle: 'Vihola Launcher — Minimalist Minecraft Launcher',
       'a11y.skip': 'Skip to content',
       'nav.overview': 'Overview',
       'nav.features': 'Features',
@@ -122,13 +122,13 @@
         'Built-in Vanilla, Fabric, Forge, NeoForge, and OptiFine installer, including an automated OptiFine 1.16.5 patcher and Java version matching.',
       'features.f3.title': 'Accounts, skins & friends',
       'features.f3.desc':
-        'Vesper cloud profiles backed by Cloudflare Workers with skin sync, friends list, world join, and Microsoft OAuth login.',
+        'Vihola cloud profiles backed by Cloudflare Workers with skin sync, friends list, world join, and Microsoft OAuth login.',
       'features.f4.title': 'Mods & modpacks',
       'features.f4.desc':
         'Built-in Modrinth and CurseForge browser for mods, resource packs, and shaders with automatic dependency resolution.',
       'news.heading': 'News & updates',
       'news.subtitle':
-        'Live release changelog and announcements — automatically synced from the official Vesper release channel.',
+        'Live release changelog and announcements — automatically synced from the official Vihola release channel.',
       'news.syncing': 'Syncing releases…',
       'news.synced': 'Up to date',
       'specs.s1.kicker': 'Architecture',
@@ -142,7 +142,7 @@
       'specs.s3.kicker': 'Multiplayer & skins',
       'specs.s3.title': 'Play with friends',
       'specs.s3.desc':
-        'Friends list, quick world join, and Vesper native skin system built directly into the launcher.',
+        'Friends list, quick world join, and Vihola native skin system built directly into the launcher.',
       'download.title': 'Ready to launch?',
       'download.desc':
         'Choose your platform and preferred package format. Automatic updates and built-in Java runtime detection included.',
@@ -339,15 +339,15 @@
 
       // Resolve each OS/format from the newest release that contains it (prevents 404s if a release omitted a platform)
       const matchers = {
-        'windows-exe': (name) => /^VesperLauncher-windows-amd64\.exe$/i.test(name),
-        'windows-zip': (name) => /^VesperLauncher-windows-amd64\.zip$/i.test(name),
-        'darwin-arm64': (name) => /^VesperLauncher-darwin-arm64\.dmg$/i.test(name),
-        'darwin-amd64': (name) => /^VesperLauncher-darwin-amd64\.dmg$/i.test(name),
-        'darwin-zip': (name) => /^VesperLauncher-darwin.*\.zip$/i.test(name),
+        'windows-exe': (name) => /^(?:Vihola|Vesper)Launcher-windows-amd64\.exe$/i.test(name),
+        'windows-zip': (name) => /^(?:Vihola|Vesper)Launcher-windows-amd64\.zip$/i.test(name),
+        'darwin-arm64': (name) => /^(?:Vihola|Vesper)Launcher-darwin-arm64\.dmg$/i.test(name),
+        'darwin-amd64': (name) => /^(?:Vihola|Vesper)Launcher-darwin-amd64\.dmg$/i.test(name),
+        'darwin-zip': (name) => /^(?:Vihola|Vesper)Launcher-darwin.*\.zip$/i.test(name),
         'linux-appimage': (name) => /\.AppImage$/i.test(name),
         'linux-deb': (name) => /\.deb$/i.test(name),
-        'linux-tgz': (name) => /^VesperLauncher-linux-amd64\.tar\.gz$/i.test(name),
-        'linux-bin': (name) => /^VesperLauncher-linux-amd64$/i.test(name),
+        'linux-tgz': (name) => /^(?:Vihola|Vesper)Launcher-linux-amd64\.tar\.gz$/i.test(name),
+        'linux-bin': (name) => /^(?:Vihola|Vesper)Launcher-linux-amd64$/i.test(name),
       };
 
       Object.entries(matchers).forEach(([key, testFn]) => {
@@ -403,7 +403,7 @@
             newsItems.push({
               tag: n.tag || (currentLang === 'ru' ? 'Новость' : 'News'),
               date: n.date || activeReleaseDate || formatCleanVersion(activeReleaseTag),
-              title: n.title || `Vesper ${formatCleanVersion(activeReleaseTag)}`,
+              title: n.title || `Vihola ${formatCleanVersion(activeReleaseTag)}`,
               desc: n.text || '',
             });
           }
@@ -416,7 +416,7 @@
         newsItems.push({
           tag: currentLang === 'ru' ? 'Релиз' : 'Release',
           date: formatCleanVersion(rel.tag_name),
-          title: rel.name || `Vesper ${formatCleanVersion(rel.tag_name)}`,
+          title: rel.name || `Vihola ${formatCleanVersion(rel.tag_name)}`,
           desc:
             summary ||
             (currentLang === 'ru'
@@ -539,8 +539,8 @@
   const mistState = document.getElementById('mist-state');
 
   function syncMistLabel() {
-    if (!mistState || !window.VesperMist) return;
-    const paused = window.VesperMist.isPaused();
+    if (!mistState || !window.ViholaMist) return;
+    const paused = window.ViholaMist.isPaused();
     const dict = translations[currentLang];
     mistState.textContent = paused ? dict['footer.mistOff'] : dict['footer.mistOn'];
     mistToggle.setAttribute('aria-pressed', String(paused));
@@ -548,8 +548,8 @@
 
   if (mistToggle) {
     mistToggle.addEventListener('click', () => {
-      if (window.VesperMist) {
-        window.VesperMist.toggle();
+      if (window.ViholaMist) {
+        window.ViholaMist.toggle();
         syncMistLabel();
       }
     });

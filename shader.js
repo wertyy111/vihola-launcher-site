@@ -1,5 +1,5 @@
 (() => {
-  const canvas = document.getElementById('vesper-mist');
+  const canvas = document.getElementById('vihola-mist');
   if (!canvas) return;
 
   const gl = canvas.getContext('webgl', {
@@ -200,7 +200,7 @@
   motionQuery.addEventListener('change', syncLoop);
   syncLoop();
 
-  window.VesperMist = {
+  window.ViholaMist = {
     toggle() {
       manualPaused = !manualPaused;
       syncLoop();
